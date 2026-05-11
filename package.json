@@ -1,0 +1,79 @@
+{
+  "name": "vscode-ore",
+  "displayName": "Ore",
+  "description": "Language support for Ore: syntax highlighting + language server",
+  "version": "0.0.1",
+  "publisher": "ore-lang",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "ore",
+        "aliases": [
+          "Ore",
+          "ore"
+        ],
+        "extensions": [
+          ".ore"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ore",
+        "scopeName": "source.ore",
+        "path": "./syntaxes/ore.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ore.restartServer",
+        "title": "Ore: Restart Language Server",
+        "category": "Ore"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Ore",
+      "properties": {
+        "ore.lspPath": {
+          "type": "string",
+          "default": "/Users/caigekelly/Documents/GitHub/ore_temp/ore",
+          "description": "Absolute path to the `ore` binary. The extension invokes `<lspPath> lsp` to start the language server. Leave empty to disable LSP features (highlighting still works)."
+        },
+        "ore.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace LSP protocol exchanges. Set to `messages` or `verbose` to see them in the Ore output channel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "typescript": "^5.3.3"
+  }
+}
